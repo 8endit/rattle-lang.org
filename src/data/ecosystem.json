@@ -151,5 +151,14 @@
     "date": "2026-12-18",
     "tag": "X Thread",
     "description": "Viral breakdown highlighting the 100ms incremental loop, verified zlib, Mathlib in AnTT, ray tracer, and x86 model running Doom/GCC/Python (480.8K+ views)."
+  },
+  {
+    "title": "Rattle Index",
+    "url": "https://rattle-index.vencrow.chatgpt.site/",
+    "category": "tools",
+    "author": "Rattle Index (@8endit)",
+    "date": "2026-12-19",
+    "tag": "Directory",
+    "description": "Links Rattle and AnTT projects to specific commits. Proof CI entries include the successful job, the checks it ran and the limits of the result."
   }
 ]
