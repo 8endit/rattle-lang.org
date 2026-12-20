@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Term from '../components/Term.astro';
 import repoStatus from '../data/repo-status.json';
 
 const sections = [
@@ -11,22 +12,22 @@ const sections = [
   {
     href: '/walkthroughs/',
     path: '/walkthroughs',
-    desc: 'Step through real .rt and .antt code: Vec::at bounds checks, zlib + AVX-512, and three day-1 parser bugs.',
+    desc: 'Step through real .rt and .antt code: Vec::at bounds checks, zlib + AVX-512, three parser bugs, and rattlesnake’s verified sBPF contract.',
   },
   {
     href: '/threat-model/',
     path: '/threat-model',
-    desc: 'Plain-English digest of what’s proved, what’s trusted, known soundness holes, and community findings.',
+    desc: 'Plain-English digest of what’s proved, what’s trusted, known soundness holes, unofficial binaries, and community findings.',
   },
   {
     href: '/compare/',
     path: '/compare',
-    desc: 'How Rattle compares with Rust, Verus/Kani, Lean 4, and CompCert/CakeML — plus common questions answered.',
+    desc: 'Rattle vs. Rust (compile & runtime speed), Verus/Kani, Lean 4, Bend, and CompCert/CakeML — plus creator Q&A.',
   },
   {
     href: '/ecosystem/',
     path: '/ecosystem',
-    desc: 'Community-maintained index of day-1 tools, blog posts, bug audits, and launch discussions. Open to PRs.',
+    desc: 'Community-maintained index of Rattle projects (Bob, rattlesnake, leanVM-rattle), benchmarks, audits, and launch threads. Open to PRs.',
   },
   {
     href: '/about/',
@@ -42,7 +43,7 @@ const jsonLd = {
   alternateName: 'Rattle Field Guide & Ecosystem Hub',
   url: 'https://rattle-lang.org/',
   description:
-    'Independent field guide, annotated walkthroughs, threat-model digest, and ecosystem index for Anthropic’s Rattle language research preview.',
+    'Independent guide to Anthropic’s Rattle language (anthropics/rattle): Rattle vs. Rust benchmarks, walkthroughs, threat model, and community ecosystem.',
   inLanguage: 'en',
   publisher: {
     '@type': 'Organization',
@@ -53,8 +54,8 @@ const jsonLd = {
 ---
 
 <BaseLayout
-  title="rattle-lang.org — Rattle Field Guide & Ecosystem Hub"
-  description="Independent field guide, annotated walkthroughs, threat-model digest, and ecosystem index for Anthropic’s Rattle language research preview."
+  title="Rattle Programming Language Guide | rattle-lang.org"
+  description="Independent guide to Anthropic’s Rattle language (anthropics/rattle): Rattle vs. Rust benchmarks, walkthroughs, threat model, and community ecosystem."
   jsonLd={jsonLd}
 >
   <section class="hero-grid-wrap">
@@ -65,17 +66,19 @@ const jsonLd = {
             <span>RATTLE(1) — RESEARCH PREVIEW</span>
             <span>X86-64 LINUX / AVX2</span>
           </div>
-          <h1>Rattle: verified systems code.<br /><em>Minus the hype.</em></h1>
+          <h1>Rattle: verified systems code. <br /><em>Minus the hype.</em></h1>
           <p class="hero-lead">
-            A practical field guide to Anthropic’s Rust-like, dependently-typed language, the AnTT
-            proof assistant, and its x86-64/Linux model — covering what’s proved, what’s still
-            trusted, and how to read the repo.
+            A practical field guide to Anthropic’s Rust-like systems language, its
+            <Term id="dependent-types">dependently-typed</Term> AnTT proof checker, and its
+            x86-64/Linux model — covering what’s proved, what’s still trusted, and how it actually
+            compares to Rust.
           </p>
           <div class="cmd-bar">
             <span class="prompt">$</span> git clone {repoStatus.url}
           </div>
           <div class="btn-row">
             <a href="/guide/" class="btn btn-primary">Read Guide</a>
+            <a href="/compare/" class="btn btn-ghost">Rattle vs. Rust</a>
             <a href="/threat-model/" class="btn btn-ghost">Threat Model</a>
           </div>
         </div>
@@ -113,6 +116,45 @@ const jsonLd = {
   <section class="section section-first">
     <div class="container">
       <div class="man-line">
+        <h2 class="man-heading">START HERE · PICK YOUR PATH</h2>
+        <span>NEW TO THE JARGON? <a href="/glossary/">BROWSE GLOSSARY →</a></span>
+      </div>
+      <div class="rule-grid rule-grid-3">
+        <a href="/guide/#mental-model" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[NEW TO VERIFICATION]</span>
+          <h3 style="margin-top:0.45rem;">30-second SWE mental model</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Maps Rattle’s <code>requires</code>/<code>ensures</code>, <code>specs/</code>,
+            <code>proofs/</code>, and TCB directly to tests, assertions, and CI — no type-theory
+            background needed.
+          </p>
+          <span class="cell-meta">OPEN MENTAL MODEL →</span>
+        </a>
+        <a href="/compare/#rattle-vs-rust" class="rule-cell rule-cell-link">
+          <span class="tag tag-warn">[RUST / SYSTEMS DEV]</span>
+          <h3 style="margin-top:0.45rem;">Rattle vs. Rust deep dive</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Why debug builds are ~5–7× faster, when compile-time proofs beat LLVM bounds checks,
+            and every feature Rattle is still missing today.
+          </p>
+          <span class="cell-meta">COMPARE TOOLCHAINS →</span>
+        </a>
+        <a href="/threat-model/" class="rule-cell rule-cell-link">
+          <span class="tag tag-err">[SKEPTIC / SECURITY]</span>
+          <h3 style="margin-top:0.45rem;">Interactive trust boundary</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Click through all 7 pipeline stages to see what Rattle actually proves, what can still
+            slip through, known soundness holes, and day-1 parser bugs.
+          </p>
+          <span class="cell-meta">INSPECT THREAT MODEL →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="man-line">
         <h2 class="man-heading">WHAT’S IN THE REPO</h2>
         <span>SNAPSHOT: {repoStatus.snapshotDate}</span>
       </div>
@@ -129,12 +171,12 @@ const jsonLd = {
             <tr>
               <td class="mono-key">rattle/compiler</td>
               <td><span class="tag tag-ok">[SELF-HOSTED]</span></td>
-              <td>Written in Rattle itself, not a Rust wrapper. GitHub shows ~90% Rust because it ignores <code>.rt</code> files and counts AnTT and tooling.</td>
+              <td><Term id="self-hosted">Written in Rattle itself</Term>, not a Rust wrapper. GitHub shows ~90% Rust because it ignores <code>.rt</code> files and counts AnTT and tooling.</td>
             </tr>
             <tr>
               <td class="mono-key">examples/zlib</td>
               <td><span class="tag tag-warn">[PRELIMINARY]</span></td>
-              <td>Three implementations (including verified inline AVX-512) share one ~500-line RFC spec. The ~1.5x <code>libdeflate</code> number is for decompression on Silesia/Canterbury.</td>
+              <td>Three implementations (including verified inline AVX-512) share one ~500-line RFC spec. The ~1.5× <code>libdeflate</code> number is for whole-file decompression on Silesia/Canterbury (fresh 4 KB inputs drop to ~0.2–0.36×; no streaming API yet).</td>
             </tr>
             <tr>
               <td class="mono-key">examples/ray_tracer</td>
@@ -149,7 +191,7 @@ const jsonLd = {
             <tr>
               <td class="mono-key">x86-model</td>
               <td><span class="tag tag-warn">[LEAN ONLY]</span></td>
-              <td>Intel XED + x86-TSO + Linux 6.18 model boots Linux (4 CPUs) and runs GCC, Python, Java JIT, nginx, Doom, and Lean — inside the Lean runner, not AnTT.</td>
+              <td><Term id="intel-xed">Intel XED</Term> + <Term id="x86-tso">x86-TSO</Term> + Linux 6.18 model boots Linux (4 CPUs) and runs GCC, Python, Java JIT, nginx, Doom, and Lean — inside the Lean runner, not AnTT.</td>
             </tr>
             <tr>
               <td class="mono-key">parser &amp; frontend</td>
@@ -159,7 +201,7 @@ const jsonLd = {
             <tr>
               <td class="mono-key">production readiness</td>
               <td><span class="tag tag-err">[RESEARCH PREVIEW]</span></td>
-              <td>README warns: not security audited, has known holes, and not accepting PRs. In the launch Q&amp;A, the creators welcomed feedback and hinted at future ARM64/WASM work.</td>
+              <td>README warns: not security audited, has known <Term id="soundness">holes</Term>, and not accepting PRs. In Dec 18–19 Q&amp;A, the creators welcomed feedback, clarified Rattle core uses Rust-style <Term id="const-generics">const generics</Term> (AnTT holds <Term id="dependent-types">dependent types</Term>), and hinted at future ARM64, WASM, and freestanding targets.</td>
             </tr>
           </tbody>
         </table>
@@ -170,8 +212,46 @@ const jsonLd = {
   <section class="section">
     <div class="container">
       <div class="man-line">
+        <h2 class="man-heading">LATEST FROM THE ECOSYSTEM</h2>
+        <span>DEC 19, 2026 · <a href="/ecosystem/">VIEW FULL INDEX →</a></span>
+      </div>
+      <div class="rule-grid rule-grid-3">
+        <a href="/walkthroughs/#rattlesnake-sbpf" class="rule-cell rule-cell-link">
+          <span class="tag tag-ok">[VERIFIED VM]</span>
+          <h3 style="margin-top:0.45rem;">rattlesnake (Solana sBPF)</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Solana sBPF v0/v3 interpreter &amp; verifier in Rattle proved against a formal spec — 0
+            diffs across 16.5M+ Agave 4.3.2 runs and praised by co-creator Sujay Jayakar.
+          </p>
+          <span class="cell-meta">READ WALKTHROUGH →</span>
+        </a>
+        <a href="/ecosystem/?category=tools#bndrwe-bob" class="rule-cell rule-cell-link">
+          <span class="tag tag-warn">[AGENT 3D ENGINE]</span>
+          <h3 style="margin-top:0.45rem;">Bndrwe/bob</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Viral 1.35 MB scripted 3D modeling &amp; path-tracing engine for agents written in
+            Rattle (513K+ views on X; author-reported benchmarks vs. Blender &amp; Sculta).
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
+        <a href="/ecosystem/?category=tools#jiayaoqijia-leanvm-rattle" class="rule-cell rule-cell-link">
+          <span class="tag tag-warn">[ZKVM PORT]</span>
+          <h3 style="margin-top:0.45rem;">leanVM-rattle</h3>
+          <p style="font-size:0.9rem; margin:0;">
+            Early port of Ethereum’s <code>leanVM</code> replacing 550+ lines of <code>unsafe</code>
+            Rust with Rattle contracts to explore memory-safe zkVM execution.
+          </p>
+          <span class="cell-meta">IN /ECOSYSTEM →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="man-line">
         <h2 class="man-heading">MANUAL INDEX</h2>
-        <span>6 SECTIONS</span>
+        <span>6 SECTIONS · <a href="/glossary/">GLOSSARY →</a></span>
       </div>
       <div class="rule-grid rule-grid-3">
         {
